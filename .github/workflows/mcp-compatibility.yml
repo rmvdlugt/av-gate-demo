@@ -1,0 +1,23 @@
+name: MCP compatibility
+on:
+  push:
+    paths:
+      - 'replay-mcp.cjs'
+      - 'test-replay.cjs'
+      - 'test-sdk.mjs'
+      - '.github/workflows/mcp-compatibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mcp-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node test-replay.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts @modelcontextprotocol/sdk@1
+      - run: node test-sdk.mjs
